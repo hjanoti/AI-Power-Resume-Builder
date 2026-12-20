@@ -3,7 +3,7 @@ import { useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5 MB, matches the server limit
-const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const ALLOWED_IMAGE_TYPES = ["image/png"];
 
 const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground}) => {
 
@@ -29,7 +29,7 @@ const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground
         if (!file) return;
 
         if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-            toast.error("Please choose a JPG, PNG or WEBP image");
+            toast.error("Please upload a PNG image only");
             return;
         }
 
@@ -51,7 +51,7 @@ const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground
     const fields = [
         {
             key: "full_name", label: "Full Name", icon: User, type: "text", required: true
-        }, 
+        },
         {
             key: "email", label: "Email Address", icon: Mail, type: "email", required: true
         },
@@ -77,11 +77,11 @@ const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground
             <h3 className="text-lg font-semibold text-gray-900">Personal Information</h3>
             <p className="text-sm text-gray-600">Get started with your personal information</p>
             <div className="flex items-center gap-2">
-                <input 
-                  type="file" 
-                  id="profile-image" 
-                  accept="image/jpeg,image/png,image/webp"
-                  className="hidden" 
+                <input
+                  type="file"
+                  id="profile-image"
+                  accept="image/png"
+                  className="hidden"
                   onChange={(e) => {
                       handleImageUpload(e.target.files[0]);
                       // Reset so picking the same file again still fires onChange.
@@ -109,7 +109,13 @@ const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground
                     <label htmlFor="profile-image" className="cursor-pointer">
                         <div className="inline-flex items-center gap-2 mt-5 text-slate-600 hover:text-slate-700 cursor-pointer">
                             <User className="size-10 rounded-full p-2.5 border" />
-                            Upload user image
+
+                            <div className="flex flex-col">
+                                <span>Upload user image</span>
+                                <span className="text-[10px] text-slate-400">
+                                   ( Only PNG format supported )
+                                </span>
+                            </div>
                         </div>
                     </label>
                 )}
@@ -134,12 +140,12 @@ const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground
                             {field.label}
                             {field.required && <span className="text-red-500">*</span>}
                         </label>
-                        <input 
+                        <input
                           id={`personal-${field.key}`}
-                          type={field.type || 'text'} 
-                          value={info[field.key] || ''} 
-                          onChange={(e) => handleInputChange(field.key, e.target.value)} 
-                          className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm" 
+                          type={field.type || 'text'}
+                          value={info[field.key] || ''}
+                          onChange={(e) => handleInputChange(field.key, e.target.value)}
+                          className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
                           placeholder={`Enter Your ${field.label.toLowerCase()}`}
                           required={field.required}
                         />
