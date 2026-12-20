@@ -182,10 +182,10 @@ const Dashboard = () => {
 
   return (
     <div>
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-24 py-8">
 
         {/* Mobile Welcome */}
-        <p className="text-2xl font-medium mb-6 bg-gradient-to-r from-slate-600 to-slate-700 bg-clip-text text-transparent sm:hidden">
+        <p className="text-2xl font-medium mb-6 bg-linear-to-r from-slate-600 to-slate-700 bg-clip-text text-transparent sm:hidden">
           Welcome, {firstName}
         </p>
 
@@ -195,7 +195,7 @@ const Dashboard = () => {
           {/* Create Resume */}
           <button onClick={() => setShowCreateResume(true)} className="w-full sm:max-w-44 h-52 flex flex-col items-center justify-center rounded-xl gap-3 text-slate-600 border border-dashed border-slate-300 group hover:border-indigo-500 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 cursor-pointer bg-white">
 
-            <PlusIcon className="size-11 p-2.5 bg-gradient-to-r from-indigo-400 to-indigo-600 text-white rounded-full group-hover:scale-110 transition" />
+            <PlusIcon className="size-11 p-2.5 bg-linear-to-r from-indigo-400 to-indigo-600 text-white rounded-full group-hover:scale-110 transition" />
 
             <p className="text-sm group-hover:text-indigo-600 transition">
               Create Resume
@@ -206,7 +206,7 @@ const Dashboard = () => {
           {/* Upload Resume */}
           <button onClick={() => setShowUploadResume(true)} className="w-full sm:max-w-44 h-52 flex flex-col items-center justify-center rounded-xl gap-3 text-slate-600 border border-dashed border-slate-300 group hover:border-purple-500 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 cursor-pointer bg-white">
 
-            <UploadIcon className="size-11 p-2.5 bg-gradient-to-r from-purple-400 to-purple-600 text-white rounded-full group-hover:scale-110 transition" />
+            <UploadIcon className="size-11 p-2.5 bg-linear-to-r from-purple-400 to-purple-600 text-white rounded-full group-hover:scale-110 transition" />
 
             <p className="text-sm group-hover:text-purple-600 transition">
               Upload Existing

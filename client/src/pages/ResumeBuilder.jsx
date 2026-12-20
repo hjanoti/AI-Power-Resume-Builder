@@ -154,24 +154,25 @@ const ResumeBuilder = () => {
 
         setIsSaving(true);
         try {
-            // Save image reference BEFORE cloning (structuredClone destroys File objects)
+
             const imageFile = resumeData.personal_info?.image;
+            const updatedResumeData = structuredClone(resumeData);
 
-            const updatedResumeData = structuredClone({
-                ...resumeData,
-                personal_info: { ...resumeData.personal_info, image: undefined },
-            });
-
-            // Remove image from JSON data
-            delete updatedResumeData.personal_info.image;
+            // Remove image from JSON only when uploading a new file
+             if (imageFile instanceof File) {
+                delete updatedResumeData.personal_info.image;
+            }
 
             const formData = new FormData();
+
             formData.append("resumeId", resumeId);
             formData.append("resumeData", JSON.stringify(updatedResumeData));
-            removeBackground && formData.append("removeBackground", "yes");
 
             if (imageFile instanceof File) {
                 formData.append("image", imageFile);
+                if (removeBackground) {
+                    formData.append("removeBackground", "yes");
+                }
             }
 
             const { data } = await api.put("/api/resumes/update", formData);
@@ -293,7 +294,7 @@ const ResumeBuilder = () => {
                         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 pt-1">
                             {/* Progress bar using activeSectionIndex */}
                             <hr className="absolute top-0 left-0 right-0 border-2 border-gray-200"/>
-                            <hr className="absolute top-0 left-0 h-1 bg-gradient-to-r from-green-500 to-green-600 border-none transition-all duration-500"
+                            <hr className="absolute top-0 left-0 h-1 bg-linear-to-r from-green-500 to-green-600 border-none transition-all duration-500"
                             style={{width: `${activeSectionIndex * 100 / (sections.length-1)}%`}}/>
 
                             {/* Section Navigation */}
@@ -365,7 +366,7 @@ const ResumeBuilder = () => {
                             <button
                             onClick={handleSaveClick}
                             disabled={isSaving}
-                            className={`flex items-center gap-2 bg-gradient-to-br from-green-100 to-green-200 ring-green-300 text-green-600 ring hover:ring-green-400 px-6 py-2 mt-6 text-sm rounded-md transition-all ${isSaving ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                            className={`flex items-center gap-2 bg-linear-to-br from-green-100 to-green-200 ring-green-300 text-green-600 ring hover:ring-green-400 px-6 py-2 mt-6 text-sm rounded-md transition-all ${isSaving ? 'opacity-50 cursor-not-allowed' : ''}`}>
                                 {isSaving && <Spinner />}
                                 {isSaving ? 'Saving...' : 'Save Changes'}
                             </button>
@@ -382,7 +383,7 @@ const ResumeBuilder = () => {
                                     <button
                                         onClick={handleShare}
                                         disabled={actionsDisabled}
-                                        className={`flex items-center gap-2 p-2 px-4 text-xs bg-gradient-to-br from-blue-100 to-blue-200 ring-blue-300 text-blue-600 hover:ring transition-colors rounded-lg ${actionsDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                                        className={`flex items-center gap-2 p-2 px-4 text-xs bg-linear-to-br from-blue-100 to-blue-200 ring-blue-300 text-blue-600 hover:ring transition-colors rounded-lg ${actionsDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}>
                                         <Share2Icon className="size-4"/>
                                         Share
                                     </button>
@@ -392,7 +393,7 @@ const ResumeBuilder = () => {
                                     onClick={changeResumeVisibility}
                                     disabled={actionsDisabled}
                                     title={resumeData?.public ? "Make this resume private" : "Make this resume public and shareable"}
-                                    className={`flex items-center gap-2 p-2 px-4 text-xs bg-gradient-to-br from-purple-100 to-purple-200 ring-purple-300 text-purple-600 hover:ring transition-colors rounded-lg ${actionsDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                                    className={`flex items-center gap-2 p-2 px-4 text-xs bg-linear-to-br from-purple-100 to-purple-200 ring-purple-300 text-purple-600 hover:ring transition-colors rounded-lg ${actionsDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}>
                                     {isTogglingVisibility ? (
                                         <Spinner />
                                     ) : resumeData?.public ? (
@@ -407,7 +408,7 @@ const ResumeBuilder = () => {
                                 <button
                                    onClick={downloadResume}
                                    disabled={actionsDisabled}
-                                   className={`flex items-center gap-2 p-2 px-4 text-xs bg-gradient-to-br from-green-100 to-green-200 ring-green-300 text-green-600 hover:ring transition-colors rounded-lg ${actionsDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                                   className={`flex items-center gap-2 p-2 px-4 text-xs bg-linear-to-br from-green-100 to-green-200 ring-green-300 text-green-600 hover:ring transition-colors rounded-lg ${actionsDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}>
                                     <DownloadIcon className="size-4"/>
                                     Download
                                 </button>

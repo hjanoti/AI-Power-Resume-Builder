@@ -10,7 +10,7 @@ const Footer = () => {
     };
 
     return (
-        <footer id="footer" className=" mt-28 bg-gradient-to-r from-white via-green-50 to-white py-16 px-6 md:px-16 lg:px-24 xl:px-32 text-[13px] text-gray-500">
+        <footer id="footer" className=" mt-28 bg-linear-to-r from-white via-green-50 to-white py-16 px-6 md:px-16 lg:px-24 xl:px-32 text-[13px] text-gray-500">
             <div className="max-w-6xl mx-auto">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12 text-center">
                     {/* Brand */}
@@ -27,7 +27,7 @@ const Footer = () => {
                     <div className="flex flex-col items-center">
                         <p className="text-slate-800 font-semibold mb-4">Product</p>
                         <ul className="space-y-3 flex flex-col items-center">
-                            <li><Link to="/" className="hover:text-green-600 transition">Home</Link></li>
+                            <li><button type="button" onClick={() => scrollToSection('home')} className="hover:text-green-600 transition cursor-pointer">Home</button></li>
                             <li><Link to="/app" className="hover:text-green-600 transition">Create Resume</Link></li>
                             <li><button onClick={() => scrollToSection('features')} className="hover:text-green-600 transition">Features</button></li>
                             <li><button onClick={() => scrollToSection('testimonial')} className="hover:text-green-600 transition">Testimonials</button></li>

@@ -75,7 +75,7 @@ const About = () => {
       className="relative py-20 md:py-28 overflow-hidden"
     >
       {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white via-green-50/30 to-white pointer-events-none" />
+      <div className="absolute inset-0 bg-linear-to-b from-white via-green-50/30 to-white pointer-events-none" />
       
       {/* Decorative blur elements */}
       <div className="absolute top-20 left-1/4 w-72 h-72 bg-green-200/30 rounded-full blur-[100px] pointer-events-none" />
@@ -136,7 +136,7 @@ const About = () => {
 
         {/* CTA Section */}
         <div className="text-center">
-          <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-8 md:p-10 rounded-3xl bg-gradient-to-r from-green-500 to-green-600 shadow-xl shadow-green-500/20">
+          <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-8 md:p-10 rounded-3xl bg-linear-to-r from-green-500 to-green-600 shadow-xl shadow-green-500/20">
             <div className="text-center sm:text-left">
               <h3 className="text-xl md:text-2xl font-semibold text-white mb-2">
                 Ready to build your resume?

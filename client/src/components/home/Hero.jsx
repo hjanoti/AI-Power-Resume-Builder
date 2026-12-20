@@ -20,7 +20,7 @@ const Hero = () => {
 
     return (
         <>
-            <div className="min-h-screen pb-20">
+            <div id="home" className="min-h-screen pb-20">
                 {/* Navbar */}
                 <nav className="z-50 flex items-center justify-between w-full py-4 px-6 md:px-16 lg:px-24 xl:px-40 text-sm">
                     <Link to="/" className="flex items-center">
@@ -102,7 +102,7 @@ const Hero = () => {
 
                     {/* Headline + CTA */}
                     <h1 className="text-5xl md:text-6xl font-semibold max-w-5xl text-center mt-4 md:leading-[70px]">
-                        Land Your Dream Job With <span className=" bg-gradient-to-r from-green-700 to-green-600 bg-clip-text text-transparent text-nowrap">AI-Powered </span> Resumes.
+                        Land Your Dream Job With <span className=" bg-linear-to-r from-green-700 to-green-600 bg-clip-text text-transparent text-nowrap">AI-Powered </span> Resumes.
                     </h1>
 
                     <p className="max-w-md text-center text-base my-7">Create, edit and download professional resumes with AI-Powered assistance.</p>

@@ -141,26 +141,42 @@ export const updateResume = async (req, res) => {
 
         if (image) {
             try {
-                const transformation = removeBackground === "yes" ? "w-300,h-300,fo-face,z-0.75,e-bgremove" : "w-300,h-300,fo-face,z-0.75";
+                const transformation = removeBackground === "yes"
+                    ? "e-bgremove:w-300,h-300,fo-face,z-0.75"
+                    : "w-300,h-300,fo-face,z-0.75";
 
-                const base64Image = image.buffer.toString('base64');
+                const base64Image = image.buffer.toString("base64");
 
+                // Upload original image without pre-transformation
                 const response = await imageKit.files.upload({
-                  file: base64Image,
-                  fileName: "resume.png",
-                  folder: "user-resumes",
-                  transformation: {
-                      pre: transformation
-                  }
+                    file: base64Image,
+                    fileName: "resume.png",
+                    folder: "user-resumes"
                 });
 
+                // Validate ImageKit response
+                if (!response.url) {
+                    throw new Error("ImageKit did not return an image URL");
+                }
+
+                // Apply transformation through URL
+                const imageUrl = new URL(response.url);
+                imageUrl.searchParams.set("tr", transformation);
+
+                const finalImageUrl = imageUrl.toString();
+
+                // Save transformed image URL
                 resumeDataCopy.personal_info = {
                     ...(resumeDataCopy.personal_info || {}),
-                    image: response.url,
+                    image: finalImageUrl,
                 };
+
             } catch (imageKitError) {
                 console.error("ImageKit error:", imageKitError.message);
-                return res.status(502).json({ message: "Image upload failed. Please try again." });
+
+                return res.status(502).json({
+                    message: "Image upload failed. Please try again."
+                });
             }
         }
 
@@ -168,8 +184,7 @@ export const updateResume = async (req, res) => {
         const resume = await Resume.findOneAndUpdate(
             { userId, _id: resumeId },
             resumeDataCopy,
-            { new: true, runValidators: true }
-        );
+            { returnDocument: "after", runValidators: true });
 
         if (!resume) {
             return res.status(404).json({ message: "Resume not found" });
