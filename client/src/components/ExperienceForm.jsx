@@ -84,7 +84,7 @@ const ExperienceForm = ({data, onChange}) => {
                                     </button>
                                 </div>
 
-                                <div className="grid md:grid-cols-2 gap-3"> 
+                                <div className="grid md:grid-cols-2 gap-3">
                                     <input
                                         type="text"
                                         placeholder="Company"
@@ -134,16 +134,13 @@ const ExperienceForm = ({data, onChange}) => {
                                     <div className="flex items-center justify-between">
                                         <label className="text-sm font-medium text-gray-700">Job Description</label>
                                         <button
+                                            className="flex items-center gap-1 px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded cursor-pointer enabled:hover:bg-purple-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                             type="button"
                                             onClick={() => generateDescription(index)}
-                                            disabled={generatingIndex === index || !experience.position || !experience.company}
-                                            className="flex items-center gap-1 px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded hover:bg-purple-200 transition-colors disabled:opacity-50"> 
-                                            {generatingIndex === index ? (
-                                                <Spinner className="size-3" />
-                                            ) : (
-                                                <Sparkles className="w-3 h-3" />
-                                            )}
-                                            {generatingIndex === index ? 'Enhancing...' : 'Enhance with AI'}
+                                            disabled={ generatingIndex === index || !experience.position?.trim() || !experience.company?.trim() }
+                                            >
+                                                { generatingIndex === index ? ( <Spinner className="size-3" /> ) : ( <Sparkles className="w-3 h-3" /> )}
+                                                { generatingIndex === index ? 'Enhancing...' : 'Enhance with AI' }
                                         </button>
                                     </div>
                                     <textarea
